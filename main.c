@@ -5,19 +5,27 @@ int main(void)
 {
     char str[100];
     int len;
-    int i;
     char temp;
+    char *left, *right;
 
     scanf("%s", str);
+
     len = strlen(str);
 
-    for (i = 0; i < len / 2; i++)
+    left = str;
+    right = str + len - 1;
+
+    while (left < right)
     {
-        temp = str[i];
-        str[i] = str[len - 1 - i];
-        str[len - 1 - i] = temp;
+        temp = *left;
+        *left = *right;
+        *right = temp;
+
+        left++;
+        right--;
     }
 
     printf("%s", str);
+
     return 0;
 }
